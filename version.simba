@@ -6,9 +6,9 @@ const
 
   WL_VERSION_YEAR: Integer = 2025;
   WL_VERSION_MONTH: Integer = 10;
-  WL_VERSION_DAY: Integer = 25;
+  WL_VERSION_DAY: Integer = 31;
 
-  WL_VERSION_COMMIT_HASH: String = '8ee5d84';
+  WL_VERSION_COMMIT_HASH: String = '89e0366';
 
 
 
