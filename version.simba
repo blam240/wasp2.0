@@ -8,7 +8,7 @@ const
   WL_VERSION_MONTH: Integer = 11;
   WL_VERSION_DAY: Integer = 05;
 
-  WL_VERSION_COMMIT_HASH: String = 'ae15770';
+  WL_VERSION_COMMIT_HASH: String = 'de8d67e';
 
 
 
