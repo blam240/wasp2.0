@@ -1,15 +1,9 @@
-(*
-# Combat
-Methods to interact with the inventory gametab.
-*)
+
 {$DEFINE WL_COMBAT_INCLUDED}
 {$INCLUDE_ONCE WaspLib/osrs.simba}
 
 type
-(*
-## TRSCombat
-Main record responsible with handling the combat gametab.
-*)
+
   TRSCombat = record
     AttackStyles: TBoxArray;
 
@@ -39,63 +33,18 @@ begin
   Self.AttackStyles :=[Self.boxes.TopLeftBox, Self.Boxes.TopRightBox,Self.Boxes.BottomLeftBox, Self.Boxes.BottomRightBox];
 end;
 
-(*
-## ChangeAttackStyle
-```pascal
-procedure TRSCombat.ChangeAttackStyle(b: TBox);
-```
-Changes attack styles. Uses parameters stored in Combat.Boxes. To call just use ```Combat.Boxes.TopLeftBox```
-The last prefix can be switched out for TopRightBox, BottomLeftBox or BottomRightBox.
 
-Example:
-```pascal
-{$I WaspLib/osrs.simba}
-
-begin
-  Combat.SetupGameTab;
-  Combat.ChangeAttackStyle(Combat.Boxes.TopLeftBox);
-end;
-```
-Or Example2:
-```pascal
-{$I WaspLib/osrs.simba}
-
-begin
-  Combat.SetupGameTab;
-  Combat.ChangeAttackStyle(Combat.Boxes.BottomRightBox);
-end;
-```
-*)
 procedure TRSCombat.ChangeAttackStyle(b:TBox);
 begin
   Mouse.Click(b, EMouseButton.LEFT,True,EMouseDistribution.DEFAULT);
 end;
 
-(*
-## ToggleAutoRetaliate
-```pascal
-procedure TRSCombat.ToggleAutoRetaliate();
-```
-Toggles the Auto-Retaliate feature.
 
-Example:
-```pascal
-{$I WaspLib/osrs.simba}
-
-begin
-  Combat.SetupGameTab;
-  Combat.ToggleAutoRetaliate;
-end;
-```
-*)
 procedure TRSCombat.ToggleAutoRetaliate();
 begin
   Mouse.Click(Self.Boxes.AutoRetaliateBox, EMouseButton.LEFT);
 end; 
 
 var
-(*
-## Combat variable
-Global {ref}`TRSCombat` variable.
-*)
+
   Combat: TRSCombat;
