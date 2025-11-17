@@ -1,7 +1,4 @@
-(*
-# WebGraph Callbacks
-Several callbacks to handle special webwalking nodes.
-*)
+
 
 {$DEFINE WL_WEBGRAPH_CALLBACKS_INCLUDED}
 {$INCLUDE_ONCE WaspLib/osrs.simba}
