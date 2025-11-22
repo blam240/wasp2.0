@@ -1,26 +1,12 @@
-(*
-# Sailing
-Methods to interact with the sailing gametab:
-```{figure} ../../images/sailingtab.png
-```
-*)
+
 {$DEFINE WL_SAILING_INCLUDED}
 {$INCLUDE_ONCE WaspLib/osrs.simba}
 
 type
-(*
-## ERSSailingTab
-```pascal
-ERSSailingTab = enum(FACILITIES, STATS, CREW);
-```
-Enum represinting the available sailing tabs.
-*)
+
   ERSSailingTab = enum(FACILITIES, STATS, CREW);
 
-(*
-## TRSSailing
-Main record responsible with handling the Sailing gametab.
-*)
+
   TRSSailing = record
     CombatBox, ShipNameBox, ShipHealthBox, TabTitle: TBox;
     Tabs: TBoxArray;
@@ -39,35 +25,13 @@ begin
   end;
 end;
 
-(*
-## Sailing.IsOpen
-```pascal
-function TRSSailing.IsOpen(): Boolean;
-```
-Returns true/false if the sailing tab is open.
 
-Example:
-```pascal
-WriteLn Sailing.IsOpen();
-```
-*)
 function TRSSailing.IsOpen(): Boolean;
 begin
   Result := Target.HasColor([$1ABD1A, 7, EColorSpace.RGB, [1.247, 0.507, 1.247]], 1, Self.ShipHealthBox);
 end;
 
-(*
-## Sailing.Open
-```pascal
-function TRSSailing.Open(): Boolean;
-```
-Attempts to open the sailing gametab.
 
-Example:
-```pascal
-WriteLn Sailing.Open();
-```
-*)
 function TRSSailing.Open(): Boolean;
 begin
   Result := GameTabs.Open(ERSGameTab.COMBAT);
@@ -92,18 +56,7 @@ begin
   Result := str.Before('/').ExtractInteger();
 end;
 
-(*
-## Sailing.GetTab
-```pascal
-function TRSSailing.GetTab():  ERSSailingTab;
-```
-Returns the currently active {ref}`ERSSailingTab`.
 
-Example:
-```pascal
-WriteLn Sailing.GetTab();
-```
-*)
 function TRSSailing.GetTab(): ERSSailingTab;
 var
   title: String;
@@ -118,18 +71,7 @@ begin
   end;
 end;
 
-(*
-## Sailing.OpenTab
-```pascal
-function TRSSailing.OpenTab(tab:  ERSSailingTab): Boolean;
-```
-Attempts to open the specified `tab` {ref}`ERSSailingTab`.
 
-Example:
-```pascal
-WriteLn Sailing.OpenTab(ERSSailingTab.CREW);
-```
-*)
 function TRSSailing.OpenTab(tab: ERSSailingTab): Boolean;
 var
   b: TBox;
@@ -146,8 +88,5 @@ begin
 end;
 
 var
-(*
-## Sailing variable
-Global {ref}`TRSSailing` variable.
-*)
+
   Sailing: TRSSailing;
